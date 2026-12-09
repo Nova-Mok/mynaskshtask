@@ -1,0 +1,14 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "B", "UP", "SIM", "I", "ARG", "RET", "PIE"]
+ignore = ["SIM905"]  # multi-line str.split() reads better for the stopword list
+
+[tool.ruff.lint.per-file-ignores]
+"app/llm/mock.py" = ["ARG002"]  # must match the LLMClient signature
